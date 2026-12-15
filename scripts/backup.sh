@@ -14,7 +14,7 @@ log() { echo "$(date -Is) [$1] $2" | tee -a "$LOG_FILE"; }
 trap 'log ERROR "backup failed at line $LINENO"; rm -f "$OUT.tmp"' ERR
 
 log INFO "backup started"
-docker inspect -f '{{.State.Health.Status}}' "$CONTAINER" | grep -q healthy \
+docker inspect -f '{{.State.Health.Status}}' "$CONTAINER" | grep -qx healthy \
   || { log ERROR "$CONTAINER not healthy"; exit 1; }
 
 # Credentials are read inside the container, so .env is never needed here.
