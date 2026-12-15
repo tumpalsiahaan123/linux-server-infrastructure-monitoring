@@ -1,0 +1,10 @@
+[Unit]
+Description=Infra Lab PostgreSQL backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=backupsvc
+Group=infraops
+ExecStart=/usr/local/bin/infra-backup
